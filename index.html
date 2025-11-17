@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔥 冬日限定 · 锅盖头的神秘礼物</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at center, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      font-family: 'Arial Rounded MT Bold', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 粒子背景 */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      animation: float linear infinite;
+      z-index: 0;
+    }
+
+    /* 霓虹雪花 */
+    .neon-snow {
+      position: absolute;
+      background: linear-gradient(45deg, #4cc9f0, #f72585, #7209b7);
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: snowfall-neon linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(50px, 100vh) rotate(360deg); }
+    }
+
+    @keyframes snowfall-neon {
+      0% { transform: translateY(-20px) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.7; }
+      100% { transform: translateY(100vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    /* 作者水印 */
+    .author-watermark {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 14px;
+      z-index: 999;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .author-tag {
+      position: fixed;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #4cc9f0;
+      font-size: 16px;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 5px 15px;
+      border-radius: 20px;
+      border: 1px solid rgba(76, 201, 240, 0.3);
+      box-shadow: 0 0 15px rgba(76, 201, 240, 0.4);
+    }
+
+    /* 模态框 */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      box-shadow: 0 0 50px rgba(76, 201, 240, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.1);
+      padding: 40px 30px;
+      max-width: 450px;
+      width: 92%;
+      text-align: center;
+      z-index: 9999;
+      border: 1px solid rgba(76, 201, 240, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .modal-header::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, #f72585, #4cc9f0);
+      border-radius: 50%;
+      filter: blur(20px);
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    .modal-header svg {
+      margin-right: 12px;
+      width: 40px;
+      height: 40px;
+      color: #f72585;
+      filter: drop-shadow(0 0 8px #f72585);
+    }
+
+    .modal-title {
+      font-size: 32px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #4cc9f0, #f72585, #7209b7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+
+    .modal-content {
+      font-size: 20px;
+      color: #f0f0f0;
+      margin-bottom: 35px;
+      line-height: 1.8;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 炫酷按钮 */
+    .btn {
+      background: linear-gradient(45deg, #7209b7, #f72585, #4cc9f0);
+      background-size: 200% 200%;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 50px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 20px rgba(247, 37, 133, 0.5);
+      animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 0 30px rgba(76, 201, 240, 0.7), 0 0 10px rgba(247, 37, 133, 0.6);
+    }
+
+    .btn:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* 祝福提示框 */
+    .hint {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 18px 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.1);
+      transform: scale(0.8) translateY(20px);
+      opacity: 0;
+      z-index: 10;
+      max-width: 320px;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      border: 1px solid rgba(76, 201, 240, 0.2);
+    }
+
+    @keyframes popIn {
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hint-header {
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      color: #4cc9f0;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hint-header svg {
+      margin-right: 8px;
+      width: 20px;
+      height: 20px;
+      filter: drop-shadow(0 0 5px #4cc9f0);
+    }
+
+    .hint-content {
+      font-size: 18px;
+      line-height: 1.7;
+      text-align: center;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .hint-content a {
+      color: #f72585;
+      text-decoration: none;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(247, 37, 133, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    .hint-content a:hover {
+      color: #4cc9f0;
+      text-decoration: underline;
+    }
+
+    /* 彩色提示框变体 */
+    .color1 { border-left: 4px solid #4cc9f0; box-shadow: 0 0 20px rgba(76, 201, 240, 0.3); }
+    .color2 { border-left: 4px solid #f72585; box-shadow: 0 0 20px rgba(247, 37, 133, 0.3); }
+    .color3 { border-left: 4px solid #7209b7; box-shadow: 0 0 20px rgba(114, 9, 183, 0.3); }
+    .color4 { border-left: 4px solid #4361ee; box-shadow: 0 0 20px rgba(67, 97, 238, 0.3); }
+
+    /* 更多按钮 */
+    .more-btn {
+      position: fixed;
+      bottom: 35px;
+      right: 35px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #4cc9f0, #f72585);
+      background-size: 200% 200%;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(76, 201, 240, 0.6);
+      z-index: 999;
+      transition: all 0.4s ease;
+      display: none;
+      font-size: 30px;
+      animation: gradientShift 3s ease infinite;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .more-btn:hover {
+      transform: scale(1.15) rotate(180deg);
+      box-shadow: 0 0 40px rgba(247, 37, 133, 0.7);
+    }
+
+    /* 加载动画 */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #16213e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: opacity 0.8s ease;
+    }
+
+    .loader-circle {
+      width: 60px;
+      height: 60px;
+      border: 5px solid rgba(76, 201, 240, 0.2);
+      border-top: 5px solid #f72585;
+      border-radius: 50%;
+      animation: spin 1.5s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 加载动画 -->
+  <div class="loader" id="loader">
+    <div class="loader-circle"></div>
+  </div>
+
+  <!-- 作者信息 -->
+  <div class="author-watermark">✨ 作者：锅盖头</div>
+  <div class="author-tag">🎨 锅盖头 独家创作</div>
+
+  <!-- 模态框 -->
+  <div class="modal" id="modal1">
+    <div class="modal-header">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path>
+        <path d="M12 12v2m0 0v2m0-2h2"></path>
+      </svg>
+      <div class="modal-title">🎁 锅盖头的惊喜</div>
+    </div>
+    <div class="modal-content">
+      冬日限定 · 专属祝福<br>
+      点击按钮解锁锅盖头的神秘礼物！
+    </div>
+    <button class="btn" id="btn1">解锁惊喜</button>
+  </div>
+
+  <!-- 更多按钮 -->
+  <div class="more-btn" id="moreBtn1">💥</div>
+
+  <!-- 音频元素 -->
+  <audio id="audio1" src="music.mp3" loop preload="auto"></audio>
+
+  <script>
+    // 加载动画
+    window.addEventListener('load', function() {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 800);
+      }, 1200);
+    });
+
+    // 创建粒子背景
+    function createParticles() {
+      const container = document.body;
+      const particleCount = 80;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+
+        // 随机属性
+        const size = Math.random() * 5 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}vw`;
+        particle.style.top = `${Math.random() * 100}vh`;
+        particle.style.opacity = Math.random() * 0.6 + 0.2;
+        particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+
+        container.appendChild(particle);
+      }
+    }
+
+    // 创建霓虹雪花
+    function createNeonSnow() {
+      const container = document.body;
+
+      function createSnow() {
+        const snow = document.createElement('div');
+        snow.className = 'neon-snow';
+
+        const size = Math.random() * 12 + 3;
+        snow.style.width = `${size}px`;
+        snow.style.height = `${size}px`;
+        snow.style.left = `${Math.random() * 100}vw`;
+        snow.style.top = '-30px';
+        snow.style.animationDuration = `${Math.random() * 15 + 8}s`;
+        snow.style.animationDelay = `${Math.random() * 3}s`;
+
+        container.appendChild(snow);
+
+        setTimeout(() => snow.remove(), 15000);
+      }
+
+      setInterval(createSnow, 300);
+    }
+
+    // 主功能
+    (function() {
+      const modal = document.getElementById('modal1');
+      const btn = document.getElementById('btn1');
+      const moreBtn = document.getElementById('moreBtn1');
+      const audio = document.getElementById('audio1');
+
+      // 初始化背景效果
+      createParticles();
+      createNeonSnow();
+
+      // 解锁按钮事件
+      btn.addEventListener('click', function() {
+        // 模态框退场动画
+        modal.style.opacity = '0';
+        modal.style.transform = 'translate(-50%, -50%) scale(0.8)';
+        modal.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
+        setTimeout(() => {
+          modal.style.display = 'none';
+
+          // 播放音乐（兼容浏览器）
+          audio.play().catch(err => {
+            console.log('需用户交互后播放音乐');
+            // 弹出提示
+            const audioHint = document.createElement('div');
+            audioHint.className = 'hint color2';
+            audioHint.innerHTML = `
+              <div class="hint-header">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path>
+                  <path d="M12 12v2m0 0v2m0-2h2"></path>
+                </svg>
+                音乐提示
+              </div>
+              <div class="hint-content">点击页面任意位置开启背景音乐～</div>
+            `;
+            audioHint.style.left = '50%';
+            audioHint.style.top = '50%';
+            audioHint.style.transform = 'translate(-50%, -50%)';
+            document.body.appendChild(audioHint);
+
+            // 点击页面播放音乐
+            document.body.addEventListener('click', function playAudio() {
+              audio.play();
+              audioHint.remove();
+              document.body.removeEventListener('click', playAudio);
+            }, { once: true });
+          });
+
+          initFunc();
+        }, 600);
+      });
+
+      // 更多按钮事件 - 加入QQ好友链接
+      moreBtn.addEventListener('click', function() {
+        const authorHint = document.createElement('div');
+        authorHint.className = 'hint color3';
+        authorHint.innerHTML = `
+          <div class="hint-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            作者信息 & 联系方式
+          </div>
+          <div class="hint-content">作者：锅盖头<br>专属冬日祝福，愿你温暖一冬～<br>点击下方链接加我QQ好友👇<br><a href="https://qm.qq.com/q/8Ht7QefOmY" target="_blank">https://qm.qq.com/q/8Ht7QefOmY</a></div>
+        `;
+        authorHint.style.left = '50%';
+        authorHint.style.top = '50%';
+        authorHint.style.transform = 'translate(-50%, -50%)';
+        document.body.appendChild(authorHint);
+
+        setTimeout(() => {
+          authorHint.style.opacity = '0';
+          setTimeout(() => authorHint.remove(), 500);
+        }, 5000); // 延长弹窗显示时间，方便用户复制链接
+      });
+
+      // 祝福功能
+      function initFunc() {
+        const wishList = [
+          "❄️ 锅盖头祝你：冬日温暖，万事顺意",
+          "🔥 寒来暑往，愿你被世界温柔以待",
+          "💫 星光不问赶路人，时光不负有心人",
+          "☕ 累了就歇，饿了就吃，好好爱自己",
+          "🎊 新的一年，暴富暴美，好运连连",
+          "🌈 愿所有美好都如期而至",
+          "💪 勇敢追梦，锅盖头为你加油",
+          "✨ 平凡日子也能开出浪漫花朵",
+          "🌙 晚安有好梦，早安有惊喜",
+          "💖 爱与被爱，都在这个冬天相遇",
+          "🎵 音乐相伴，温暖不打烊",
+          "🌟 你值得世间所有的温柔与美好",
+          "❄️ 雪花飘落，好运降落",
+          "💰 财运亨通，财源滚滚来",
+          "健康平安，喜乐常伴 —— 锅盖头",
+          "📱 想聊更多？点击更多按钮加我QQ呀～"
+        ];
+
+        const colorList = ["color1", "color2", "color3", "color4"];
+
+        // 随机位置（避免超出屏幕）
+        function getRandPos() {
+          const maxX = window.innerWidth - 340;
+          const maxY = window.innerHeight - 140;
+          return {
+            x: Math.random() * maxX + 20,
+            y: Math.random() * maxY + 20
+          };
+        }
+
+        // 创建祝福提示框
+        function createHint() {
+          const hint = document.createElement('div');
+          const color = colorList[Math.floor(Math.random() * colorList.length)];
+          hint.className = `hint ${color}`;
+
+          const wish = wishList[Math.floor(Math.random() * wishList.length)];
+          hint.innerHTML = `
+            <div class="hint-header">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path>
+                <path d="M12 12v2m0 0v2m0-2h2"></path>
+              </svg>
+              锅盖头的祝福
+            </div>
+            <div class="hint-content">${wish}</div>
+          `;
+
+          const pos = getRandPos();
+          hint.style.left = `${pos.x}px`;
+          hint.style.top = `${pos.y}px`;
+
+          document.body.appendChild(hint);
+
+          // 点击提示框有动画反馈
+          hint.addEventListener('click', function() {
+            this.style.transform = 'scale(1.1)';
+            this.style.boxShadow = '0 0 30px rgba(247, 37, 133, 0.6)';
+            setTimeout(() => {
+              this.style.opacity = '0';
+              this.style.transform = 'scale(0.9)';
+              setTimeout(() => this.remove(), 300);
+            }, 200);
+          });
+
+          // 自动移除
+          setTimeout(() => {
+            hint.style.opacity = '0';
+            hint.style.transform = 'scale(0.9)';
+            setTimeout(() => hint.remove(), 500);
+          }, 4000);
+        }
+
+        // 定时创建祝福
+        let count = 0;
+        const hintInterval = setInterval(() => {
+          createHint();
+          count++;
+
+          // 显示更多按钮
+          if (count === 8) {
+            moreBtn.style.display = 'flex';
+            moreBtn.style.animation = 'popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
+          }
+
+          // 调整频率
+          if (count > 30) {
+            clearInterval(hintInterval);
+            setInterval(createHint, 3000);
+          }
+        }, 600);
+      }
+    })();
+  </script>
+</body>
+</html>
